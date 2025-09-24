@@ -1,0 +1,85 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-planta-table
+      author: andrea
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          tableExists:
+            tableName: plantas
+      changes:
+        - createTable:
+            tableName: plantas
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT AUTO_INCREMENT
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: nickname
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: species
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp
+                  defaultValueComputed: NOW()
+
+  - changeSet:
+      id: 002-create-riesgo-table
+      author: andrea
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          tableExists:
+            tableName: riesgos
+      changes:
+        - createTable:
+            tableName: riesgos
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT AUTO_INCREMENT
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: planta_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: date
+                  type: DATE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: ml
+                  type: INT
+                  constraints:
+                    nullable: false
+
+  - changeSet:
+      id: 003-add-fk-riesgo-planta
+      author: andrea
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          foreignKeyConstraintExists:
+            foreignKeyName: fk_riesgo_planta
+      changes:
+        - addForeignKeyConstraint:
+            baseTableName: riesgos
+            baseColumnNames: planta_id
+            constraintName: fk_riesgo_planta
+            referencedTableName: plantas
+            referencedColumnNames: id
+            onDelete: CASCADE
+
